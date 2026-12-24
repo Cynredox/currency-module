@@ -1,0 +1,20 @@
+# Not published: the frontend and the course documents
+/frontend/
+/docs/
+
+# Editor files
+.idea/
+*.iml
+.vscode/
+
+# Build output
+target/
+node_modules/
+dist/
+
+# System files, logs, local secrets, archives
+.DS_Store
+Thumbs.db
+*.log
+.env
+*.zip
