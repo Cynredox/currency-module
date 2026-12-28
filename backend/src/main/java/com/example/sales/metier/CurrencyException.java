@@ -1,6 +1,8 @@
 package com.example.sales.metier;
 
-/** A business error, carrying the HTTP status the REST layer should answer with. */
+/**
+ * A business error, carrying the HTTP status the REST layer should answer with.
+ */
 public class CurrencyException extends RuntimeException {
 
     private static final long serialVersionUID = 1L;
@@ -14,6 +16,11 @@ public class CurrencyException extends RuntimeException {
         this.code = code;
     }
 
-    public int getStatus() { return status; }
-    public String getCode() { return code; }
+    public int getStatus() {
+        return status;
+    }
+
+    public String getCode() {
+        return code;
+    }
 }

@@ -23,16 +23,33 @@ public class Currency {
     public Currency() {
     }
 
-    public Long getId() { return id; }
-    public void setId(Long value) { this.id = value; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getCode() { return code; }
-    public void setCode(String value) { this.code = value; }
+    public void setId(Long value) {
+        this.id = value;
+    }
 
-    public int getMinorUnits() { return minorUnits; }
-    public void setMinorUnits(int value) { this.minorUnits = value; }
+    public String getCode() {
+        return code;
+    }
 
-    /** JSON input: null or a fraction becomes invalid instead of being read as 0 or cut to a whole number. */
+    public void setCode(String value) {
+        this.code = value;
+    }
+
+    public int getMinorUnits() {
+        return minorUnits;
+    }
+
+    public void setMinorUnits(int value) {
+        this.minorUnits = value;
+    }
+
+    /**
+     * JSON input: null or a fraction becomes invalid instead of being read as 0 or cut to a whole number.
+     */
     @JsonProperty("minorUnits")
     private void readMinorUnits(Number value) {
         boolean whole = value != null && value.doubleValue() == value.intValue();

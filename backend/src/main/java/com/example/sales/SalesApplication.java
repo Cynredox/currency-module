@@ -3,7 +3,9 @@ package com.example.sales;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-/** Standalone runner. Not needed inside the coordinator's application. */
+/**
+ * Standalone runner. Not needed inside the coordinator's application.
+ */
 @SpringBootApplication
 public class SalesApplication {
 

@@ -1,6 +1,7 @@
 package com.example.sales.metier;
 
 import com.example.sales.entities.Currency;
+
 import java.util.List;
 
 public interface CurrencyMetier {

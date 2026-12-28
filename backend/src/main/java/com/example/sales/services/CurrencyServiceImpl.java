@@ -2,19 +2,15 @@ package com.example.sales.services;
 
 import com.example.sales.entities.Currency;
 import com.example.sales.metier.CurrencyMetier;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
+
 import java.net.URI;
 import java.util.List;
-import org.springframework.stereotype.Component;
 
-@Component
-@Path("/api/currencies")
-@Produces(MediaType.APPLICATION_JSON)
-@Consumes(MediaType.APPLICATION_JSON)
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+@RestController
 public class CurrencyServiceImpl implements CurrencyService {
 
     private final CurrencyMetier metier;
@@ -34,11 +30,13 @@ public class CurrencyServiceImpl implements CurrencyService {
     }
 
     @Override
-    public Response create(Currency currency) {
+    public ResponseEntity<Currency> create(Currency currency) {
         Currency created = metier.create(currency);
-        return Response.created(URI.create("/api/currencies/" + created.getId()))
-                .entity(created)
-                .build();
+        URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
+                .path("/api/currencies/{id}")
+                .buildAndExpand(created.getId())
+                .toUri();
+        return ResponseEntity.created(location).body(created);
     }
 
     @Override

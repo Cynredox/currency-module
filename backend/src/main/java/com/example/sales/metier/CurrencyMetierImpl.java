@@ -2,9 +2,11 @@ package com.example.sales.metier;
 
 import com.example.sales.entities.Currency;
 import com.example.sales.repository.CurrencyRepository;
+
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
+
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;

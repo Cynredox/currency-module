@@ -1,39 +1,36 @@
 package com.example.sales.services;
 
 import com.example.sales.entities.Currency;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.DELETE;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.PUT;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
 import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
-@Produces(MediaType.APPLICATION_JSON)
-@Consumes(MediaType.APPLICATION_JSON)
+@RequestMapping(path = "/api/currencies", produces = MediaType.APPLICATION_JSON_VALUE)
 public interface CurrencyService {
 
-    @GET
-    @Path("/")
+    @GetMapping
     List<Currency> findAll();
 
-    @GET
-    @Path("/{id}")
-    Currency findById(@PathParam("id") Long id);
+    @GetMapping("/{id}")
+    Currency findById(@PathVariable("id") Long id);
 
-    @POST
-    @Path("/")
-    Response create(Currency currency);
+    // required = false: an empty body reaches the business rules and gets INVALID_CURRENCY.
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<Currency> create(@RequestBody(required = false) Currency currency);
 
-    @PUT
-    @Path("/{id}")
-    Currency update(@PathParam("id") Long id, Currency currency);
+    @PutMapping(path = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    Currency update(@PathVariable("id") Long id, @RequestBody(required = false) Currency currency);
 
-    @DELETE
-    @Path("/{id}")
-    void delete(@PathParam("id") Long id);
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void delete(@PathVariable("id") Long id);
 }
