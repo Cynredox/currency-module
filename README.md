@@ -1,4 +1,4 @@
-# Currency API (Activity 3: manage currencies)
+# Currency API 
 
 REST API for the currencies of an IT sales management application, built with Spring Boot, Spring MVC
 (`@RestController`) and Spring Data JPA.
